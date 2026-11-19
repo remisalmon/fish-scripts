@@ -2,19 +2,26 @@
 
 set aws_account (aws sts get-caller-identity | jq -r '.Account')
 
-if test -z $aws_account
-    exit 1
+test -z $aws_account && exit 1
+
+set anchor "[profile "
+set aws_config (cat ~/.aws/config)
+set aws_profiles (string match -e $anchor $aws_config)
+
+for i in (seq (count $aws_config))
+    if string match -q -e $aws_account $aws_config[$i]
+        break
+    end
 end
 
-set aws_profile (grep -B 2 $aws_account ~/.aws/config | grep "profile")
-set aws_profiles (grep "profile" ~/.aws/config)
+set aws_profile $aws_config[(math $i" - 2")]
 
 for i in $aws_profiles
-    set profile (echo $i | string sub -s 10 -e -1)
+    set profile (string sub -s (string length $anchor) -e -1 $i)
 
     if test $i = $aws_profile
-        echo (set_color green)"* "$profile(set_color normal)
+        echo (set_color green)"*"$profile(set_color normal)
     else
-        echo "  "$profile
+        echo " "$profile
     end
 end
