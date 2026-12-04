@@ -16,7 +16,7 @@ $command image ls | head -n 1
 
 string join \n $images
 
-read -p 'echo \n"REMOVE [y/N]? "' a
+read -P \n"REMOVE [y/N]? " a
 
 string match -q -i $a y || exit 0
 

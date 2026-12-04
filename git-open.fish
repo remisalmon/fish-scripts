@@ -28,7 +28,7 @@ string join \n $files | cat -n -
 if test (count $files) -eq 1
     set n 1
 else
-    read -p 'echo -n (set_color green)\n"choice: "(set_color normal)' n
+    read -P \n(set_color green)"choice: "(set_color normal) n
 end
 
 $editor $files[$n]
