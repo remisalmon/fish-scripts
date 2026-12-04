@@ -1,16 +1,16 @@
 #!/usr/bin/env fish
 
 if test (count $argv) -lt 2
-    echo "usage: claude-snowflake.fish ENVIRONMENT PROMPT ..." && exit 0
+    echo "usage: claude-snowflake.fish CONNECTION PROMPT ..." && exit 0
 end
 
-set environments (cat ~/.snowflake/config.toml | string match -r "^\[connections\.\w+" | string split -f 2 ".")
-set environment $argv[1]
+set connections (snow connection list --format json | jq -r '.[].connection_name')
+set connection $argv[1]
 set prompt (echo $argv[2..] | string collect)
-set filename snowflake.sql
+set filename "claude-snowflake.sql"
 
-if not contains $environment $environments
-    echo $environment" is not a valid environment" && exit 1
+if not contains $connection $connections
+    echo $connection" is not a valid connection" && exit 1
 end
 
 /opt/local/bin/claude \
@@ -23,10 +23,10 @@ end
 
 test -e $filename || exit 1
 
-set_color blue && cat $filename
+set_color blue && cat $filename && set_color normal
 
 read -P \n"run [y/N]? " a
 
 string match -q -i $a y || exit 0
 
-snow sql --environment $environment --filename $filename
+snow sql --connection $connection --filename $filename
