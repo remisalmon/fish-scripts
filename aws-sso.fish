@@ -1,6 +1,6 @@
 #!/usr/bin/env fish
 
-if not set -q argv[1]
+if test (count $argv) -ne 1
     echo "usage: aws-sso.fish PROFILE" && exit 1
 end
 
@@ -11,12 +11,14 @@ function set_credentials
 end
 
 if not set_credentials
-    aws sso login --profile $profile && set_credentials || exit 1
+    aws sso login --profile $profile || exit 1
+
+    set_credentials
 end
 
-set -Ux AWS_REGION            (aws configure get region --profile $profile)
-set -Ux AWS_ACCESS_KEY_ID     (echo $credentials | jq -r '.AccessKeyId')
+set -Ux AWS_REGION (aws configure get region --profile $profile)
+set -Ux AWS_ACCESS_KEY_ID (echo $credentials | jq -r '.AccessKeyId')
 set -Ux AWS_SECRET_ACCESS_KEY (echo $credentials | jq -r '.SecretAccessKey')
-set -Ux AWS_SESSION_TOKEN     (echo $credentials | jq -r '.SessionToken')
+set -Ux AWS_SESSION_TOKEN (echo $credentials | jq -r '.SessionToken')
 
 echo "AWS credentials exported. Expiration: "(echo $credentials | jq -r '.Expiration')

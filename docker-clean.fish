@@ -1,6 +1,6 @@
 #!/usr/bin/env fish
 
-if not set -q argv[1]
+if test (count $argv) -ne 1
     echo "usage: docker-clean.fish REGEX" && exit 1
 end
 
