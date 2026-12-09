@@ -23,7 +23,9 @@ end
 
 echo (set_color green)"candidate(s):"(set_color normal)
 
-string join \n $files | cat -n -
+set m (math $COLUMNS" - 8 - 1") # substract cat -n columns plus one empty column
+
+string join \n $files | string shorten -l -m $m | cat -n -
 
 if test (count $files) -eq 1
     set n 1
