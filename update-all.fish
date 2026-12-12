@@ -8,9 +8,6 @@ if test (uname -s) = Linux
     flatpak update
     flatpak uninstall --unused
 
-    # conda update --all
-    # conda clean --all --yes
-
     pipx upgrade-all --include-injected
     "
 else if test (uname -s) = Darwin
@@ -19,21 +16,6 @@ else if test (uname -s) = Darwin
     sudo port upgrade outdated
     sudo port reclaim
 
-    conda activate base
-    conda update --all
-
-    conda activate spyder
-    conda list > pre.txt
-    conda env update --file ~/Work/Python/conda_spyder.yml --prune
-    conda list > post.txt; diff pre.txt post.txt; rm -f pre.txt post.txt
-
-    conda activate hotelengine
-    conda list > pre.txt
-    conda env update --file ~/Work/Python/conda_hotelengine.yml --prune
-    conda list > post.txt; diff pre.txt post.txt; rm -f pre.txt post.txt
-
-    conda clean --all --yes
-
     pipx upgrade-all --include-injected
 
     podman machine start && touch pms.txt
@@ -41,9 +23,6 @@ else if test (uname -s) = Darwin
     podman system prune
 
     test -e pms.txt && podman machine stop; rm -rf pms.txt
-
-    rm -r -f -v ~/airflow/
-    rm -r -f -v ~/__pycache__/
     "
 
     echo -n $OKTA_PASSWORD | pbcopy
