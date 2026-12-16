@@ -13,8 +13,8 @@ set allowed_tools (string join "," \
     "Read(./**)" \
     "Bash(git diff *),Bash(git grep *),Bash(git log *),Bash(git ls-files *),Bash(git mv *),Bash(git rm *),Bash(git status *),Bash(git show *)" \
     "Bash(ls *)" \
-    "Bash(mkdir *)" \
-    "Bash(bash -n *)" \
+    "Bash(mkdir *),Bash(rmdir *)" \
+    "Bash(bash -n *),Bash(fish -n *)" \
     "Bash(pyflakes *)" \
     "Bash(terraform validate *)" \
 )

@@ -1,6 +1,9 @@
 #!/usr/bin/env fish
 
 git add --patch || exit 1
+
+cd (git rev-parse --show-toplevel)
+
 git status --short
 git diff --staged --quiet && exit 0
 
