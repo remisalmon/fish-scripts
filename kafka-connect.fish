@@ -7,7 +7,7 @@ kubectl port-forward -n $namespace $service 8083 &
 
 set kubectl_pid $last_pid
 
-set duckdb_query "
+set command "
 select
     je.key as connector,
     je.value->>'\$.status.connector.state' as state
@@ -17,6 +17,6 @@ order by
     connector asc;
 "
 
-curl --silent --retry 3 --retry-all-errors -X GET http://localhost:8083/connectors?expand=status | duckdb -table -c $duckdb_query
+curl --silent --retry 3 --retry-all-errors -X GET http://localhost:8083/connectors?expand=status | duckdb -c $command
 
 kill $kubectl_pid

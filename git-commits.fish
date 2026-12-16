@@ -6,25 +6,12 @@ set pretty "%cs %s %b"
 set commits
 
 read -P "since [last Sunday]? " since
-
-test -z $since && set since "last Sunday"
-
 read -P "until [now]? " until
-
-test -z $until && set until now
-
 read -P "main/master branch only [Y/n]? " main
 
+test -z $since && set since "last Sunday"
+test -z $until && set until now
 test -z $main && set main y
-
-switch (string lower $main)
-    case y
-        set main true
-    case n
-        set main false
-    case "*"
-        exit 1
-end
 
 for git_repo in ~/Work/GitHub/HotelEngine/*/
     cd $git_repo
@@ -33,7 +20,7 @@ for git_repo in ~/Work/GitHub/HotelEngine/*/
         continue
     end
 
-    if $main
+    if test (string lower $main) = y
         set git_branch (git rev-parse --abbrev-ref origin/HEAD | string replace origin/ "")
 
         git fetch origin $git_branch

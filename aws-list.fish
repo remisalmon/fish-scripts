@@ -17,7 +17,7 @@ end
 set aws_profile $aws_config[(math $i" - 2")]
 
 for i in $aws_profiles
-    set profile (string sub -s (string length $anchor) -e -1 $i)
+    set profile (string sub -s (string length $anchor) -e "-1" $i)
 
     if test $i = $aws_profile
         echo (set_color green)"*"$profile(set_color normal)
