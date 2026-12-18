@@ -9,6 +9,8 @@ set connection $argv[1]
 set prompt (echo $argv[2..] | string collect)
 set filename "claude-snowflake.sql"
 
+rm -i $filename
+
 if not contains $connection $connections
     echo $connection" is not a valid connection" && exit 1
 end
@@ -27,6 +29,6 @@ set_color blue && cat $filename && set_color normal
 
 read -P \n"run [y/N]? " a
 
-string match -q -i $a y || exit 0
+string match -q -i y $a || exit 0
 
 snow sql --connection $connection --filename $filename
