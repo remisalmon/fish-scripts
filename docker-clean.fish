@@ -18,7 +18,7 @@ string join \n $images
 
 read -P \n"REMOVE [y/N]? " a
 
-string match -q -i $a y || exit 0
+string match -q -i y $a || exit 0
 
 for image in (string join \n $images | string replace -a -r " +" " " | string split -f 3 " " | uniq)
     $command image rm -f $image

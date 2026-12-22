@@ -9,7 +9,7 @@ test -z $git_diff && exit 0
 
 read -P "commit [y/N]? " a
 
-string match -q -i $a y || exit 0
+string match -q -i y $a || exit 0
 
 set git_message (echo $git_diff | gemini-api.fish "summarize this git diff in a one line lowercase commit message starting with a capitalized action verb" | string collect)
 
