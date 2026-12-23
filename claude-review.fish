@@ -2,11 +2,25 @@
 
 git rev-parse || exit 1
 
-set git_merge_base (git rev-parse --abbrev-ref origin/HEAD | string replace origin/ "")
-set git_diff (git diff --staged --merge-base $git_merge_base | string collect)
+if test (count $argv) -ne 1
+    echo "usage: claude-review.fish <remote ref>" && exit 0
+end
 
-test -z $git_diff && exit 0
+set base (git rev-parse --abbrev-ref origin/HEAD | string replace "origin/" "")
+set head $argv[1]
 
-echo $git_diff | /opt/local/bin/claude \
+git fetch origin $base $head || exit 1
+
+set diff (git diff --function-context --merge-base "origin/"$base "origin/"$head | string collect)
+
+test -z $diff && exit 0
+
+echo "claude-review.fish is reviewing "(set_color blue)$head(set_color normal)"..."\n
+
+echo $diff | /opt/local/bin/claude \
     --model claude-sonnet-5-5 \
-    --print "review this git diff for logic bugs - summarize potential logic bugs as low or medium or high severity with 3 lines of code for context - answer in plain text format" # see https://cursor.com/bugbot
+    --permission-mode dontAsk \
+    --no-session-persistence \
+    --tools Bash \
+    --allowed-tools "Bash(git diff *),Bash(git grep *),Bash(git log *),Bash(git show *)" \
+    --print "review this git diff for logic bugs, answer in github markdown format"
